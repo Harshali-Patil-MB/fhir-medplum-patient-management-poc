@@ -1,7 +1,9 @@
 import type { Patient } from "@medplum/fhirtypes";
 import type { CreatePatientDto } from "./patient.dto.js";
-
-export const createPatientResource = (data: CreatePatientDto): Patient => {
+import { getAuthenticatedMedplum } from "../../config/medplum.js";
+export const createPatientResource = async (
+  data: CreatePatientDto,
+): Promise<Patient> => {
   const patient: Patient = {
     resourceType: "Patient",
     name: [
@@ -20,5 +22,7 @@ export const createPatientResource = (data: CreatePatientDto): Patient => {
     patient.birthDate = data.birthDate;
   }
 
-  return patient;
+  const medplum = await getAuthenticatedMedplum();
+
+  return await medplum.createResource(patient);
 };
