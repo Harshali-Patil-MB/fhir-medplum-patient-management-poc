@@ -35,3 +35,9 @@ export const getAllPatients = async (): Promise<Patient[]> => {
   // Search Medplum for Patient resources and return them as an array
   return await medplum.searchResources("Patient");
 };
+
+// Get a single patient by ID
+export const getPatientById = async (id: string): Promise<Patient> => {
+  const medplum = await getAuthenticatedMedplum();
+  return await medplum.readResource("Patient", id);
+};

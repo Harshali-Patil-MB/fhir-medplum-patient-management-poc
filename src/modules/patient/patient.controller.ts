@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
-import { createPatientResource, getAllPatients } from "./patient.service.js";
+import { OperationOutcomeError, isGone, isNotFound } from "@medplum/core";
+import {
+  createPatientResource,
+  getAllPatients,
+  getPatientById,
+} from "./patient.service.js";
 import type { CreatePatientDto } from "./patient.dto.js";
 
 export const createPatient = async (
@@ -41,6 +46,40 @@ export const getPatients = async (
 
     res.status(500).json({
       message: "Failed to fetch patients",
+    });
+  }
+};
+
+// Get patient by ID
+export const getPatientByIdController = async (
+  req: Request<{ id: string }>,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { id } = req.params;
+
+    const patient = await getPatientById(id);
+
+    res.status(200).json({
+      message: "Patient fetched successfully from Medplum",
+      data: patient,
+    });
+  } catch (error) {
+    // Medplum returns 404 for unknown IDs and 410 for deleted ones
+    if (
+      error instanceof OperationOutcomeError &&
+      (isNotFound(error.outcome) || isGone(error.outcome))
+    ) {
+      res.status(404).json({
+        message: "Patient not found",
+      });
+      return;
+    }
+
+    console.error("Fetching patient failed:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch patient",
     });
   }
 };
