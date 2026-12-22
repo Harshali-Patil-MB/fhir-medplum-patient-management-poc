@@ -3,7 +3,10 @@ import { OperationOutcomeError, isGone, isNotFound } from "@medplum/core";
 
 import type { CreateMedicationRequestDto } from "./medication-request.dto.js";
 
-import { createMedicationRequestResource } from "./medication-request.service.js";
+import {
+  createMedicationRequestResource,
+  getAllMedicationRequests,
+} from "./medication-request.service.js";
 
 // Create MedicationRequest
 export const createMedicationRequest = async (
@@ -24,6 +27,28 @@ export const createMedicationRequest = async (
 
     res.status(500).json({
       message: "Failed to create MedicationRequest",
+    });
+  }
+};
+
+// Get all MedicationRequests
+export const getMedicationRequests = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const medicationRequests = await getAllMedicationRequests();
+
+    res.status(200).json({
+      message: "MedicationRequests fetched successfully from Medplum",
+      count: medicationRequests.length,
+      data: medicationRequests,
+    });
+  } catch (error) {
+    console.error("Fetching MedicationRequests failed:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch MedicationRequests",
     });
   }
 };

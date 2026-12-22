@@ -50,3 +50,12 @@ export const createMedicationRequestResource = async (
 
   return medplum.createResource(medicationRequest);
 };
+
+// Get all MedicationRequests
+export const getAllMedicationRequests = async (): Promise<
+  MedicationRequest[]
+> => {
+  const medplum = await getAuthenticatedMedplum();
+
+  return medplum.searchResources("MedicationRequest");
+};
