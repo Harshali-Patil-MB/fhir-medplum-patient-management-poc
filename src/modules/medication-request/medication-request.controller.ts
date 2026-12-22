@@ -1,0 +1,29 @@
+import type { Request, Response } from "express";
+import { OperationOutcomeError, isGone, isNotFound } from "@medplum/core";
+
+import type { CreateMedicationRequestDto } from "./medication-request.dto.js";
+
+import { createMedicationRequestResource } from "./medication-request.service.js";
+
+// Create MedicationRequest
+export const createMedicationRequest = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const data: CreateMedicationRequestDto = req.body;
+
+    const medicationRequest = await createMedicationRequestResource(data);
+
+    res.status(201).json({
+      message: "MedicationRequest created successfully in Medplum",
+      data: medicationRequest,
+    });
+  } catch (error) {
+    console.error("MedicationRequest creation failed:", error);
+
+    res.status(500).json({
+      message: "Failed to create MedicationRequest",
+    });
+  }
+};
