@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import patientRoutes from "./modules/patient/patient.router.js";
 import practitionerRoutes from "./modules/practitioner/practitioner.router.js";
+import medicationRoutes from "./modules/medication/medication.router.js";
 
 dotenv.config();
 
@@ -19,6 +20,7 @@ app.get("/", (req, res) => {
 
 app.use("/patients", patientRoutes);
 app.use("/practitioners", practitionerRoutes);
+app.use("/medications", medicationRoutes);
 
 const PORT = process.env.PORT || 3000;
 
