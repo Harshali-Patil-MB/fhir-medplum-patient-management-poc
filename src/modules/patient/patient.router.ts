@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { createPatient } from "./patient.controller.js";
+import { createPatient, getPatients } from "./patient.controller.js";
 
 const router = Router();
 
 router.post("/", createPatient);
+router.get("/", getPatients);
 
 export default router;

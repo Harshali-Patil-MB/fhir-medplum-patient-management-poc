@@ -1,6 +1,8 @@
 import type { Patient } from "@medplum/fhirtypes";
 import type { CreatePatientDto } from "./patient.dto.js";
 import { getAuthenticatedMedplum } from "../../config/medplum.js";
+
+//create patient
 export const createPatientResource = async (
   data: CreatePatientDto,
 ): Promise<Patient> => {
@@ -25,4 +27,11 @@ export const createPatientResource = async (
   const medplum = await getAuthenticatedMedplum();
 
   return await medplum.createResource(patient);
+};
+
+// Get all patients
+export const getAllPatients = async (): Promise<Patient[]> => {
+  const medplum = await getAuthenticatedMedplum();
+  // Search Medplum for Patient resources and return them as an array
+  return await medplum.searchResources("Patient");
 };
