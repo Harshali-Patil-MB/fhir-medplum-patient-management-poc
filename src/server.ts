@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import patientRoutes from "./modules/patient/patient.router.js";
 
 dotenv.config();
 
@@ -14,6 +15,8 @@ app.get("/", (req, res) => {
     message: "FHIR Medplum POC is running!",
   });
 });
+
+app.use("/patients", patientRoutes);
 
 const PORT = process.env.PORT || 3000;
 
