@@ -59,3 +59,12 @@ export const getAllMedicationRequests = async (): Promise<
 
   return medplum.searchResources("MedicationRequest");
 };
+
+// Get a single MedicationRequest by ID
+export const getMedicationRequestById = async (
+  id: string,
+): Promise<MedicationRequest> => {
+  const medplum = await getAuthenticatedMedplum();
+
+  return medplum.readResource("MedicationRequest", id);
+};

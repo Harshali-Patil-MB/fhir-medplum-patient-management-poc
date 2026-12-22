@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   createMedicationRequest,
+  getMedicationRequestByIdController,
   getMedicationRequests,
 } from "./medication-request.controller.js";
 
@@ -12,5 +13,8 @@ router.post("/", createMedicationRequest);
 
 // Get all MedicationRequests
 router.get("/", getMedicationRequests);
+
+// Get MedicationRequest by ID
+router.get("/:id", getMedicationRequestByIdController);
 
 export default router;

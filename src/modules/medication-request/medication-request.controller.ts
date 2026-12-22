@@ -6,6 +6,7 @@ import type { CreateMedicationRequestDto } from "./medication-request.dto.js";
 import {
   createMedicationRequestResource,
   getAllMedicationRequests,
+  getMedicationRequestById,
 } from "./medication-request.service.js";
 
 // Create MedicationRequest
@@ -49,6 +50,40 @@ export const getMedicationRequests = async (
 
     res.status(500).json({
       message: "Failed to fetch MedicationRequests",
+    });
+  }
+};
+
+// Get MedicationRequest by ID
+export const getMedicationRequestByIdController = async (
+  req: Request<{ id: string }>,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { id } = req.params;
+
+    const medicationRequest = await getMedicationRequestById(id);
+
+    res.status(200).json({
+      message: "MedicationRequest fetched successfully from Medplum",
+      data: medicationRequest,
+    });
+  } catch (error) {
+    // Medplum returns 404 for unknown IDs and 410 for deleted ones
+    if (
+      error instanceof OperationOutcomeError &&
+      (isNotFound(error.outcome) || isGone(error.outcome))
+    ) {
+      res.status(404).json({
+        message: "MedicationRequest not found",
+      });
+      return;
+    }
+
+    console.error("Fetching MedicationRequest failed:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch MedicationRequest",
     });
   }
 };
