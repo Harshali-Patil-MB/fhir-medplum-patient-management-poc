@@ -28,3 +28,15 @@ export const createMedicationResource = async (
   // Save Medication resource in Medplum
   return medplum.createResource(medication);
 };
+
+// Get all medications
+export const getAllMedications = async (): Promise<Medication[]> => {
+  const medplum = await getAuthenticatedMedplum();
+  return await medplum.searchResources("Medication");
+};
+
+// Get a single medication by ID
+export const getMedicationById = async (id: string): Promise<Medication> => {
+  const medplum = await getAuthenticatedMedplum();
+  return await medplum.readResource("Medication", id);
+};
